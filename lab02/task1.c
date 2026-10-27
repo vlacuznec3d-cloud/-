@@ -2,12 +2,12 @@
 #include <windows.h>
 
 int main(void) {
-    // Налаштування української мови в консолі Windows
+    
     SetConsoleOutputCP(CP_UTF8);
 
     double x_start, x_end, dx;
 
-    // 1. Запит меж відрізка та кроку табулювання
+    
     printf("Введіть Xstart (початок відрізка): ");
     if (scanf("%lf", &x_start) != 1) {
         printf("Помилка: Некоректне значення Xstart!\n");
@@ -26,7 +26,7 @@ int main(void) {
         return 1;
     }
 
-    // 2. Валідація вхідних параметрів
+    
     if (x_start >= x_end) {
         printf("Помилка валідації: Xstart має бути строго менше за Xend!\n");
         return 1;
@@ -36,12 +36,12 @@ int main(void) {
         return 1;
     }
 
-    // 3. Виведення шапки таблиці
+    
     printf("\n+------------+--------------+\n");
     printf("|     X      |      Y(X)    |\n");
     printf("+------------+--------------+\n");
 
-    // 4. Цикл табулювання функції (Варіант 11)
+    
     double x = x_start;
     while (x <= x_end + (dx * 0.0001)) { // невеликий захист від похибки double
         double y;
@@ -54,7 +54,7 @@ int main(void) {
             y = x - 1.0;
         }
 
-        // Виведення рядка таблиці з фіксованою шириною
+        
         printf("| %10.4lf | %12.4lf |\n", x, y);
         
         x += dx;
