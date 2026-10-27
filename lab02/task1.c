@@ -43,7 +43,7 @@ int main(void) {
 
     
     double x = x_start;
-    while (x <= x_end + (dx * 0.0001)) { // невеликий захист від похибки double
+    while (x <= x_end + (dx * 0.0001)) { 
         double y;
         
         if (x <= -1.0) {
